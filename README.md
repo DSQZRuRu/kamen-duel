@@ -16,10 +16,11 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - **Trancher dans le sens de la flèche** quand l'ennemi est ouvert : la faille double les dégâts.
 - **Taper** quand un projectile arrive sur le cercle : une parade parfaite le renvoie.
 - **Marteler l'écran** pendant un choc des lames.
+- **Attaque signature** : à mi-garde, chaque ennemi en lance une. Survis sans être touché pour la briser.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
 
 ## Modes
-Histoire (des nuits de plus en plus dures, avec des scènes animées), dojo pour s'entraîner, missions, tour sans fin (une malédiction tous les 5 étages) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours.
+Histoire (des nuits de plus en plus dures, avec des scènes animées), dojo pour s'entraîner, missions, tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
 
 ## Mises à jour
 Chaque modification envoyée sur `main` compile, signe et publie une nouvelle version. Le jeu la détecte au lancement et propose de l'installer depuis l'accueil.
@@ -28,5 +29,3 @@ Chaque modification envoyée sur `main` compile, signe et publie une nouvelle ve
 - `app/src/main/assets` : le jeu (canvas, sans image ni fichier audio)
 - `app/src/main/java` : la fenêtre Android et les mises à jour
 - `tools` : un robot qui joue tout seul, pour les captures et la difficulté (`npm i`, puis `node sim.js captures`)
-
-Certains dons fusionnent : la carte indique laquelle quand c'est possible.

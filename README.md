@@ -1,6 +1,6 @@
 # Kamen Duel · 仮面の決闘
 
-Un jeu de duel au sabre pour Android. Un doigt, six masques.
+Un jeu de duel au sabre pour Android. Un doigt, huit masques.
 
 ![Captures du jeu](docs/captures.jpg)
 
@@ -11,7 +11,12 @@ Un jeu de duel au sabre pour Android. Un doigt, six masques.
 - **Glisser** quand le losange rouge apparaît : esquive. Le rouge ne se pare pas.
 - **Glisser plusieurs fois** quand l'ennemi est ouvert : trancher.
 - Quand sa barre est vide, **suivre la ligne** pour briser son masque.
+- **Maintenir** quand le cercle est bleu : garde le doigt appuyé jusqu'au bout.
+- Ne **pas** taper quand le cercle est violet : c'est une feinte.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
+
+## Modes
+Histoire (des nuits de plus en plus dures), tour sans fin et défi du jour. Les cendres gagnées servent à la forge et aux styles.
 
 ## Mises à jour
 Chaque modification envoyée sur `main` compile, signe et publie une nouvelle version. Le jeu la détecte au lancement et propose de l'installer depuis l'accueil.

@@ -14,6 +14,7 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - **Maintenir** quand le cercle est bleu : garde le doigt appuyé jusqu'au bout.
 - Ne **pas** taper quand le cercle est violet : c'est une feinte.
 - **Trancher dans le sens de la flèche** quand l'ennemi est ouvert : la faille double les dégâts.
+- **Taper** quand un projectile arrive sur le cercle : une parade parfaite le renvoie.
 - **Marteler l'écran** pendant un choc des lames.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
 

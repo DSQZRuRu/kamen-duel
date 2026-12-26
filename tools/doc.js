@@ -1,0 +1,1 @@
+const{createCanvas,loadImage}=require('@napi-rs/canvas'),fs=require('fs');(async()=>{const[d,o,...k]=process.argv.slice(2),f=fs.readdirSync(d);const s=createCanvas(k.length*300,640),x=s.getContext('2d');for(let i=0;i<k.length;i++)x.drawImage(await loadImage(d+'/'+f.find(n=>n.endsWith('-'+k[i]+'.png'))),i*300,0,295,640);fs.writeFileSync(o,s.toBuffer('image/jpeg',88))})();

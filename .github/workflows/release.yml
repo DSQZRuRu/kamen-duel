@@ -1,0 +1,39 @@
+name: Publier l'APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compiler et signer
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          ./gradlew assembleRelease --console=plain
+          rm "$KEYSTORE_FILE"
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.run_number }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk kamen-duel.apk
+          SHA=$(sha256sum kamen-duel.apk | cut -d' ' -f1)
+          jq -n --argjson c "$N" --arg v "1.$N" --arg s "$SHA" '{versionCode:$c,versionName:$v,sha256:$s}' > version.json
+          git log -1 --format=%s > notes.txt
+          gh release create "v1.$N" kamen-duel.apk version.json --title "Kamen Duel 1.$N" --notes-file notes.txt --latest

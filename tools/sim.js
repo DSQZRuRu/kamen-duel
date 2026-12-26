@@ -26,6 +26,9 @@ function bot(g,err=0,miss=0){let held=0,plan=null,id=1,z=0,rt=0;const ev=(f,x,y)
   else if(o.s==='exec'){k='execution-'+o.i;if(o.t>.7&&(z=(z+1)%16)===0&&o.cut!=null){const a=o.cut;sw(540-Math.cos(a)*400,800-Math.sin(a)*400,540+Math.cos(a)*400,800+Math.sin(a)*400)}}
   else if(o.s==='reveal'){if(o.t>.8&&o.t<1)k='masque-'+o.i;if(o.t>2.4)k='revele-'+o.i;if(o.t>2.6){ev('down',500,900);ev('up',500,900)}}
   else if(o.s==='cur'){k='malediction';if(o.t>.9)g.run('takeC(Math.floor(Math.random()*2))')}
+  else if(o.s==='way'){k='halte';if(o.t>.9)g.run('{const n=ways().map((w,i)=>w[5]?i:-1).filter(i=>i>=0&&(i||G.hp<G.mx));takeW(n[Math.floor(Math.random()*n.length)])}')}
+  else if(o.s==='cut'){if(o.t>5)k='lanternes';if((z=(z+1)%14)===0){const q=JSON.parse(g.run('JSON.stringify(G.ob.filter(q=>q.c===null&&!q.k&&q.y<H-150)[0]||null)'));if(q&&Math.random()>miss)sw(q.x-130,q.y,q.x+130,q.y)}}
+  else if(o.s==='cutend'){k=o.t>.6?'epreuve':'';if(o.t>.9)g.run('foe(G.nx)')}
   else if(o.s==='up'){if(o.t>.7){k='choix';}if(o.t>.9)g.run('take(Math.floor(Math.random()*3))')}
   return{k,end:o.s==='dead'||o.s==='win'?o.s:null,i:o.i}}}
 module.exports.bot=bot;

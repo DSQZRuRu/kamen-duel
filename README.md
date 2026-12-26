@@ -18,9 +18,10 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - **Marteler l'écran** pendant un choc des lames.
 - **Attaque signature** : à mi-garde, chaque ennemi en lance une. Survis sans être touché pour la briser.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
+- **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer l'épreuve des lanternes (à trancher au doigt, en évitant les malédictions violettes).
 
 ## Modes
-Histoire (des nuits de plus en plus dures, avec des scènes animées), dojo pour s'entraîner, missions, tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
+Histoire (des nuits de plus en plus dures, avec des scènes animées), dojo pour s'entraîner, missions, épreuve des lanternes en entraînement (dans Missions), tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
 
 ## Mises à jour
 Chaque modification envoyée sur `main` compile, signe et publie une nouvelle version. Le jeu la détecte au lancement et propose de l'installer depuis l'accueil.

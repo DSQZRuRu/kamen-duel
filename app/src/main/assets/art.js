@@ -20,18 +20,22 @@ function keys(K,t){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<
 
 /* ---------- HEROS ---------- */
 function heroPts(p){const hip=[p.x,-p.h],sh=[hip[0]+sin(p.tor)*54,hip[1]-cos(p.tor)*54],hand=[sh[0]+p.hF[0],sh[1]+p.hF[1]];
-  const [el,ha]=ik(sh,hand,31,31,1);return{hip,sh,el,ha,tip:[ha[0]+cos(p.sw)*105,ha[1]+sin(p.sw)*105]}}
+  const [el,ha]=ik(sh,hand,31,31,1);return{hip,sh,el,ha,tip:[ha[0]+cos(p.sw)*105*(HC.len||1),ha[1]+sin(p.sw)*105*(HC.len||1)]}}
 function ribbon(x,y,ang,len,w,t,ph,f,amp=1){const L=[],R=[];for(let i=0;i<=12;i++){const k=i/12,o=sin(t*9-k*6+ph)*15*k*amp+sin(t*5-k*3+ph)*8*k*amp,
   px=x+cos(ang)*len*k-sin(ang)*o,py=y+sin(ang)*len*k+cos(ang)*o,ww=w*(1-k*.45);L.push([px-sin(ang)*ww,py+cos(ang)*ww]);R.unshift([px+sin(ang)*ww,py-cos(ang)*ww])}
   poly(L.concat(R),f)}
+function blade(ha,a,F){const u=[cos(a),sin(a)],v=[-u[1],u[0]],l=HC.len||1,w=HC.wid||1,b=HC.bend||0;limb([ha[0]-u[0]*17,ha[1]-u[1]*17],[ha[0]+u[0]*7,ha[1]+u[1]*7],2.6,2.6,F('#2a0d14'));
+  limb([ha[0]+u[0]*8-v[0]*5*w,ha[1]+u[1]*8-v[1]*5*w],[ha[0]+u[0]*8+v[0]*5*w,ha[1]+u[1]*8+v[1]*5*w],1.8,1.8,F('#d6a546'));
+  const q=(d,o)=>{const D=9+(d-9)*l,k=(d-9)/99,O=o*w-b*k*k;return[ha[0]+u[0]*D+v[0]*O,ha[1]+u[1]*D+v[1]*O]};
+  poly([q(9,-2.2),q(35,-3.4),q(60,-4),q(80,-3.8),q(98,-3.2),q(108,-5.5),q(97,.8),q(80,.7),q(60,.6),q(35,1.4),q(9,2.2)],F(HC.blade))}
 function heroBody(p,t,o,rim){const P=heroPts(p),{hip,sh,el,ha}=P,w=p.wind??1,F=x=>rim||col(x);
   const coat=F(HC.coat),coat2=F(HC.coat2),pant=F('#0f1020'),skin=F(HC.skin),red=F(HC.red),hair=F(HC.hair),hair2=F(HC.hair2);
   const fF=[p.x+p.fF[0],p.fF[1]],fB=[p.x+p.fB[0],p.fB[1]];
   const wa=Math.PI+ (p.wa??0);
   ribbon(sh[0]-3,sh[1]-3,wa+.22,105*w,6,t,1.3,F(HC.red2));
   // bras arriere
-  const hb=[ha[0]-cos(p.sw)*11,ha[1]-sin(p.sw)*11];const[eb,h2]=ik([sh[0]-3,sh[1]+3],p.two>.5?hb:[sh[0]+p.hB[0],sh[1]+p.hB[1]],31,31,1);
-  limb([sh[0]-3,sh[1]+3],eb,8,6.5,coat2);limb(eb,h2,7,5.5,coat2);limb(h2,h2,5,5,skin);
+  const hb=[ha[0]-cos(p.sw)*11,ha[1]-sin(p.sw)*11];const[eb,h2]=ik([sh[0]-3,sh[1]+3],p.two>.5&&!HC.twin?hb:[sh[0]+p.hB[0],sh[1]+p.hB[1]],31,31,1);
+  limb([sh[0]-3,sh[1]+3],eb,8,6.5,coat2);limb(eb,h2,7,5.5,coat2);limb(h2,h2,5,5,skin);if(HC.twin)blade(h2,p.sw+(p.sw>1.2?-.5:.55),F);
   // jambes
   const leg=(f,c1)=>{const[k,e]=ik(hip,[f[0],f[1]-6],47,47,-1);limb(hip,k,12.5,9,c1);limb(k,e,9.5,5.5,c1);poly([[e[0]-6,e[1]-4],[e[0]+5,e[1]-4],[e[0]+16,e[1]+6],[e[0]-7,e[1]+6]],F('#07070f'))};
   leg(fB,F('#0a0b17'));
@@ -58,10 +62,7 @@ function heroBody(p,t,o,rim){const P=heroPts(p),{hip,sh,el,ha}=P,w=p.wind??1,F=x
   ribbon(sh[0]-2,sh[1]-6,wa,135*w,8,t,0,red);
   smooth([[sh[0]-13,sh[1]-10],[sh[0]+2,sh[1]-14],[sh[0]+15,sh[1]-8],[sh[0]+14,sh[1]+4],[sh[0],sh[1]+8],[sh[0]-14,sh[1]+3]],red);
   // sabre
-  if(p.sheath<.5||p.sheath==null){const a=p.sw,u=[cos(a),sin(a)],v=[-u[1],u[0]];limb([ha[0]-u[0]*17,ha[1]-u[1]*17],[ha[0]+u[0]*7,ha[1]+u[1]*7],2.6,2.6,F('#2a0d14'));
-   limb([ha[0]+u[0]*8-v[0]*5,ha[1]+u[1]*8-v[1]*5],[ha[0]+u[0]*8+v[0]*5,ha[1]+u[1]*8+v[1]*5],1.8,1.8,F('#d6a546'));
-   const q=(d,o)=>[ha[0]+u[0]*d+v[0]*o,ha[1]+u[1]*d+v[1]*o];c.save();if(!rim&&!IMP){}
-   poly([q(9,-2.2),q(60,-4),q(98,-3.2),q(108,-5.5),q(97,.8),q(60,.6),q(9,2.2)],F(HC.blade));c.restore()}
+  blade(ha,p.sw,F);
   // bras avant
   limb(sh,el,9,7,coat);limb(el,ha,7.6,6,coat);limb(ha,ha,5.4,5.4,skin);
 }
@@ -77,6 +78,7 @@ const MASKS=[
  {base:'#f6d58a',sh:'#c79644',mark:'#7a2bb0',eye:'#c65bff',rim:'#8d3fd0',mouth:1.5,cheeks:1},
  {base:'#f0e4ec',sh:'#b99fb4',mark:'#a3123f',eye:'#ff5a9a',rim:'#c03a78',mouth:-.8,veil:1,body:'#120612',sc:1.07},
  {base:'#d8d2c4',sh:'#a19a8c',mark:'#12806a',eye:'#3dffc8',rim:'#1c9c80',mouth:.5,blind:1},
+ {base:'#fbf6f0',sh:'#cdb9b4',mark:'#e0452c',eye:'#ffb347',rim:'#ff9a5a',mouth:.75,fox:1,body:'#140a14',sc:.98},
  {base:'#474166',sh:'#2b2742',mark:'#8fd0ff',eye:'#b8e6ff',rim:'#6a8cff',mouth:.9,blind:1,cheeks:1,body:'#0a0a1a',sc:.94},
  {base:'#d6323c',sh:'#8e1626',mark:'#ffcf5a',eye:'#ffe07a',rim:'#e0982c',mouth:1.2,horns:1,sc:1.1},
  {base:'#f7f3ff',sh:'#b9b0d6',mark:'#e3202f',eye:'#ff3040',rim:'#ff4058',mouth:1.1}];
@@ -87,6 +89,7 @@ let HC=HERO;
 const CRACK=[[-30,-72],[-16,-44],[-22,-26],[-2,-6],[-8,14],[12,34],[6,52],[22,78]];
 function mask(g=0,crack=0){const V=MV,k=IMP?(IMP===1?'#fff':'#000'):'#0b0710';
   if(V.horns)for(const s of[-1,1]){poly([[s*22,-62],[s*44,-48],[s*74,-96],[s*62,-132],[s*52,-92]],IMP?col(0):'#f3e3bd')}
+  if(V.fox)for(const s of[-1,1]){poly([[s*12,-60],[s*30,-128],[s*56,-40]],col(V.base));poly([[s*22,-66],[s*31,-108],[s*46,-52]],IMP?k:V.mark)}
   smooth([[-44,-58],[0,-76],[44,-58],[52,-8],[42,40],[20,76],[0,84],[-20,76],[-42,40],[-52,-8]],col(V.base));
   if(!IMP)smooth([[-44,-58],[-20,-70],[-34,-10],[-26,44],[-6,82],[-20,76],[-42,40],[-52,-8]],V.sh);
   for(const s of[-1,1]){
@@ -99,6 +102,7 @@ function mask(g=0,crack=0){const V=MV,k=IMP?(IMP===1?'#fff':'#000'):'#0b0710';
   c.beginPath();c.moveTo(-m,y0);c.quadraticCurveTo(0,44,m,y0);c.quadraticCurveTo(m*.7,lerp(52,70,g),0,lerp(54,74,g));c.quadraticCurveTo(-m*.7,lerp(52,70,g),-m,y0);c.fillStyle=k;c.fill();
   c.save();c.clip();const T=IMP?col(0):'#efe3cf';for(let i=-5;i<=5;i++){const x=i*6.6,yt=35-i*i*.45,yb=lerp(54,73,g)-i*i*.75;poly([[x-3,yt-4],[x+3,yt-4],[x+2.3,yt+lerp(6,13,g)],[x-2.3,yt+lerp(6,13,g)]],T);poly([[x-2.3,yb-lerp(5,12,g)],[x+2.3,yb-lerp(5,12,g)],[x+3,yb+4],[x-3,yb+4]],T)}c.restore();c.restore();
   if(!IMP){c.strokeStyle=V.mark;c.lineWidth=4;c.beginPath();if(!V.tears&&!V.cheeks)for(const s of[-1,1]){c.moveTo(s*27,6);c.lineTo(s*24,20)}c.moveTo(0,-70);c.lineTo(0,-42);c.stroke()}
+  if(V.fox&&!IMP){c.lineWidth=4;c.beginPath();for(const s of[-1,1])for(const q of[8,18,28]){c.moveTo(s*32,q);c.lineTo(s*50,q-5+(q-18)*.4)}c.stroke();limb([0,14],[0,14],5,5,k)}
   if(V.veil&&!IMP){c.globalAlpha=.55;c.strokeStyle='#1a0616';c.lineWidth=1.6;c.beginPath();for(let i=-6;i<=6;i++){c.moveTo(i*8-20,-70);c.lineTo(i*8+18,2);c.moveTo(i*8+20,-70);c.lineTo(i*8-18,2)}c.save();c.beginPath();c.rect(-46,-62,92,60);c.clip();c.beginPath();for(let i=-7;i<=7;i++){c.moveTo(i*9-22,-64);c.lineTo(i*9+18,0);c.moveTo(i*9+22,-64);c.lineTo(i*9-18,0)}c.stroke();c.restore();c.globalAlpha=1}
   if(crack>0){c.strokeStyle=IMP?k:'#120008';c.lineWidth=3.2;c.beginPath();const n=cl(crack)*(CRACK.length-1);CRACK.forEach((q,i)=>{if(i<=n)i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}
 }
@@ -107,6 +111,7 @@ function monBody(p,t,rim){const F=x=>rim||col(x),B=F(MV.body||'#0a0812'),B2=F('#
   const leg=(f,q)=>{const[k,e]=ik(hip,[p.x+f[0],f[1]-5],76,76,-1);limb(hip,k,17,9,q);limb(k,e,10,5,q);for(const a of[-6,6,18])poly([[e[0]-3,e[1]-5],[e[0]+4,e[1]-5],[e[0]+a+8,e[1]+5],[e[0]+a-2,e[1]+5]],q)};
   const arm=(h,q,open)=>{const[k,e]=ik([sh[0],sh[1]+6],[sh[0]+h[0],sh[1]+h[1]],92,92,-1);limb([sh[0],sh[1]+6],k,13,7.5,q);limb(k,e,8.5,6,q);
     const a0=Math.atan2(e[1]-k[1],e[0]-k[0]);for(let i=0;i<5;i++){const a=a0+(i-2)*open*.32,j=[e[0]+cos(a)*20,e[1]+sin(a)*20],b=a+.35;limb(e,j,4.6,3.4,q);poly([[j[0]-sin(b)*3.4,j[1]+cos(b)*3.4],[j[0]+cos(b)*34,j[1]+sin(b)*34],[j[0]+sin(b)*3.4,j[1]-cos(b)*3.4]],rim||(IMP?col(0):'#cfc3c0'))}};
+  if(MV.fox)for(let i=0;i<5;i++){const A=Math.PI*1.1+i*.2;ribbon(hip[0]-12,hip[1]-6,A,165,14,t*.45,i*1.3,B2,1.2);if(!rim&&!IMP)ribbon(hip[0]-12+cos(A)*100,hip[1]-6+sin(A)*100,A,62,9,t*.45,i*1.3,MV.rim,1)}
   arm(p.hB,B2,p.op);leg(p.fB,B2);leg(p.fF,B);
   const e=(i)=>sin(t*7+i*1.9)*9;
   const n=[cos(p.tor),sin(p.tor)],back=[-n[0],-n[1]];

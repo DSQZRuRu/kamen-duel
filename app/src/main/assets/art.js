@@ -57,6 +57,7 @@ function heroBody(p,t,o,rim){const P=heroPts(p),{hip,sh,el,ha}=P,w=p.wind??1,F=x
   const hw=sin(t*10)*2.4;
   poly([[10,-17],[13,-7],[15.5,2+hw*.4],[9,-4],[6,3],[3,-4],[-2,6],[-5,-1],[-8,12],[-13,4],[-25*1,9+hw],[-19,-1],[-32,-3+hw],[-20,-9],[-29,-17+hw],[-15,-17],[-18,-28+hw],[-6,-22],[0,-31],[3,-22],[12,-25]],hair);
   if(!rim&&!IMP)poly([[-8,12],[-13,4],[-25,9+hw],[-19,-1],[-32,-3+hw],[-20,-8],[-12,-5],[-8,0]],hair2);
+  if(!rim&&HC.msk>=0){const o=MV;MV=MASKS[HC.msk];c.translate(3,0);c.scale(.17,.17);mask(.35,0);MV=o}
   c.restore();
   // echarpe
   ribbon(sh[0]-2,sh[1]-6,wa,135*w,8,t,0,red);

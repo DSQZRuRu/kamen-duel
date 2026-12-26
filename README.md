@@ -18,6 +18,7 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - **Marteler l'écran** pendant un choc des lames.
 - **Attaque signature** : à mi-garde, chaque ennemi en lance une. Survis sans être touché pour la briser.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
+- **Masques** : bats un ennemi avec une note A ou S pour garder son masque. Porte-en un depuis l'accueil : chacun donne un pouvoir pour toute la partie.
 - **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer l'épreuve des lanternes (à trancher au doigt, en évitant les malédictions violettes).
 
 ## Modes

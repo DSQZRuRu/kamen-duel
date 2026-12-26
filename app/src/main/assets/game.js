@@ -238,7 +238,7 @@ function drawReveal(){const pi=G.i,f=G.f,t=G.t,last=G.final&&f.dbl;c.fillStyle='
 function tog(x,y,l,k){btn(x,y,290,88,l+(save[k]?' : oui':' : non'),()=>{save[k]=!save[k];store();if(k==='snd')Snd.set(save.snd)},{c:save[k]?'#3a1830':'#1a1020',z:38,t:save[k]?'#fff':'#8b8194'})}
 function toggles(y){tog(85,y,'Son','snd');tog(395,y,'Vibre','vib');tog(705,y,'Flashs','flash')}
 function updBtn(y){const s=upd.st;if(s==='new')btn(140,y,800,120,'Mettre à jour · '+upd.v,()=>{upd.st='dl';upd.p=0;N.startUpdate()},{c:'#1f8f5f',z:50});
-  else if(s==='dl'){poly([[140,y],[940,y],[940,y+120],[140,y+120]],'#142a22');c.fillStyle='#1f8f5f';c.fillRect(140,y,800*upd.p/100,120);txt(upd.p>=100?'Installation…':'Téléchargement '+upd.p+' %',W/2,y+78,46)}
+  else if(s==='dl'){poly([[140,y],[940,y],[940,y+120],[140,y+120]],'#142a22');c.fillStyle='#1f8f5f';c.fillRect(140,y,800*upd.p/100,120);txt(upd.p>=100?'Installation…':'Téléchargement '+upd.p+' %',W/2,y+58,46);txt('Le jeu va se fermer : rouvre-le ensuite',W/2,y+100,32,'#cfe8dc')}
   else if(s==='err')btn(140,y,800,120,upd.msg||'Échec. Réessayer',()=>{upd.st='chk';N.checkUpdate()},{c:'#5a2030',z:42});
   else if(N)btn(240,y+16,600,84,s==='chk'?'Vérification…':s==='ok'?'Jeu à jour ✓':'Chercher une mise à jour',()=>{if(s!=='chk'){upd.st='chk';N.checkUpdate()}},{c:'rgba(30,14,32,.85)',z:38,t:'#cfc4d8'})}
 function draw(){btns.length=0;IMP=impT>0?impN:0;c=main;c.setTransform(1,0,0,1,0,0);c.fillStyle='#07050b';c.fillRect(0,0,cvs.width,cvs.height);const sh=shake>.6?shake:0;c.setTransform(SC,0,0,SC,OX+(Math.random()-.5)*sh*SC,(Math.random()-.5)*sh*SC);c.globalAlpha=1;const s=G.s==='pause'?G.ps:G.s,pi=G.i||0;

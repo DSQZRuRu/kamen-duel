@@ -199,8 +199,10 @@ function up(e){if(!ptr||(e&&e.pointerId!==undefined&&e.pointerId!==ptr.id))retur
   else if(G.s==='reveal'&&G.t>1.5)afterReveal()}
 /* ---------- boucle ---------- */
 let freeze=0,realT=0,hold=0;const sx=x=>W/2+(x-cam.x)*cam.z,sy=y=>GY+y*cam.z;
+// la pause du tutoriel ne tient que si l'attaque attendue est encore la
+const frz=()=>{const a=G.s==='fight'&&G.f.st==='atk'&&G.f.q[0],k=a?a.k==='r'?2:a.k==='h'?3:a.k==='f'?0:1:0;if(k!==freeze)freeze=0;else G.locked=G.dcd=0};
 function step(rd){realT+=rd;bolt-=rd;if(CN)return cineStep(rd);if(G.s==='pause')return;if(hold>0){hold-=rd;return}if(stop>0){stop-=rd;impT-=rd;return}
-  TS=slowT>0?slowV:1;if(G.s==='fight'&&G.tm>0){G.tm-=rd;TS*=.5}slowT-=rd;if(freeze)TS=0;const d=rd*TS;T+=rd*(freeze?.3:Math.max(.25,TS));G.t+=rd;impT-=rd;shake*=Math.exp(-rd*11);cam.p=(cam.p||0)*Math.exp(-rd*7);const oz=G.s==='fight'&&G.f&&G.f.st==='open'?.22:0;cam.o=lerp(cam.o||0,oz,1-Math.exp(-rd*8));cam.z=2.62+cam.p+cam.o;for(const g of ghosts)g.t+=d;ghosts=ghosts.filter(g=>g.t<.22);if(gT>0){gT-=rd;if((gN+=rd)>.028){gN=0;ghosts.push({p:clone(H1.p),t:0})}}flash=Math.max(0,flash-rd*2);
+  if(freeze)frz();TS=slowT>0?slowV:1;if(G.s==='fight'&&G.tm>0){G.tm-=rd;TS*=.5}slowT-=rd;if(freeze)TS=0;const d=rd*TS;T+=rd*(freeze?.3:Math.max(.25,TS));G.t+=rd;impT-=rd;shake*=Math.exp(-rd*11);cam.p=(cam.p||0)*Math.exp(-rd*7);const oz=G.s==='fight'&&G.f&&G.f.st==='open'?.22:0;cam.o=lerp(cam.o||0,oz,1-Math.exp(-rd*8));cam.z=2.62+cam.p+cam.o;for(const g of ghosts)g.t+=d;ghosts=ghosts.filter(g=>g.t<.22);if(gT>0){gT-=rd;if((gN+=rd)>.028){gN=0;ghosts.push({p:clone(H1.p),t:0})}}flash=Math.max(0,flash-rd*2);
   mix(H1.p,H1.tg,1-Math.exp(-(freeze?rd*.5:d)*H1.sp));if(H1.back>0){H1.back-=d;if(H1.back<=0)pose(HP_.idle,11)}
   const f=G.f;if(f){f.hurt-=d;mix(f.p,f.tg,1-Math.exp(-d*f.sp))}
   G.locked-=d;G.inv-=d;G.dcd-=d;G.sLock-=rd;
@@ -212,7 +214,7 @@ function step(rd){realT+=rd;bolt-=rd;if(CN)return cineStep(rd);if(G.s==='pause')
     else if(f.st==='atk'){const a=f.q[0];if(a){const r=a.T-f.t;
       if(r<a.W&&!a.cue){a.cue=1;Snd.play(a.k==='r'?'red':'cue',a.k==='r'?.8:.5);f.tg=a.k==='r'?D_().rw:a.k==='t'?D_().a[a.an]:D_().w[a.an];f.sp=a.k==='q'?20:a.k==='t'?34:12;if(a.k==='h')Snd.play('fury',.35,1.6)}
       if(r<.075&&!a.go&&a.k!=='f'&&a.k!=='t'){a.go=1;f.tg=a.k==='r'?D_().ra:D_().a[a.an];f.sp=48;Snd.play('whoosh',.5,1.15)}
-      if(a.k==='h'&&!save.tut.h&&r<.03&&!ptr)freeze=3;if(a.k!=='r'&&a.k!=='h'&&a.k!=='f'&&!save.tut.p&&r<.03)freeze=1;if(a.k==='r'&&!save.tut.r&&r<.2)freeze=2;
+      if(a.k==='h'&&!save.tut.h&&r<.03&&!ptr&&!(G.inv>0))freeze=3;if(a.k!=='r'&&a.k!=='h'&&a.k!=='f'&&!save.tut.p&&r<.03)freeze=1;if(a.k==='r'&&!save.tut.r&&r<.2)freeze=2;
       if(a.k==='f'){if(r<=0){f.q.shift();save.tut.v=1;f.tg=D_().idle;if(!f.q.length)open_()}}
       else if(a.k==='h'&&r<=0&&(ptr||a.on)&&!(G.inv>0&&!a.on)){if(!a.on){a.on=1;Snd.play('clang1',.8);G.locked=0;H1.back=0;pose(HP_.par[1],60)}
         if(!ptr&&r>-a.D+.08){a.on=0;pop('LÂCHÉ TROP TÔT',{c:'#8fd0ff',z:60});hurt()}

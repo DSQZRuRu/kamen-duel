@@ -14,10 +14,11 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - **Maintenir** quand le cercle est bleu : garde le doigt appuyé jusqu'au bout.
 - Ne **pas** taper quand le cercle est violet : c'est une feinte.
 - **Trancher dans le sens de la flèche** quand l'ennemi est ouvert : la faille double les dégâts.
+- **Marteler l'écran** pendant un choc des lames.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
 
 ## Modes
-Histoire (des nuits de plus en plus dures), tour sans fin et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours.
+Histoire (des nuits de plus en plus dures, avec des scènes animées), dojo pour s'entraîner, missions, tour sans fin et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours.
 
 ## Mises à jour
 Chaque modification envoyée sur `main` compile, signe et publie une nouvelle version. Le jeu la détecte au lancement et propose de l'installer depuis l'accueil.

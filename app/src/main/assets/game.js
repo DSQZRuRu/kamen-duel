@@ -97,7 +97,7 @@ function hurt(){const a=G.f.q.shift();G.f.sp=9;
       G.s='dead';G.t=0;Snd.mood('calm');Snd.play('boom');slow(.25,.9);pose(HP_.dead,6);G.f.tg=D_().idle;G.f.q=[];end();return}}
   if(!G.f.q.length){G.f.st='wait';G.f.wt=.75;G.f.tg=D_().idle;G.f.sp=7}}
 function end(){G.rec=G.score>save.best;if(G.rec)save.best=G.score;store()}
-function furyGo(){if(G.fury<1||G.s!=='fight'||G.f.st==='in')return;G.fury=0;G.s='fury';G.t=0;G.n=0;G.f.q=[];Snd.play('fury',1);buzz(60)}
+function furyGo(){if(G.fury<1||G.s!=='fight'||G.f.st==='in')return;G.fury=0;save.tut.f=1;G.s='fury';G.t=0;G.n=0;G.f.q=[];Snd.play('fury',1);buzz(60)}
 /* execution : tracer la ligne */
 function exec(){const f=G.f;f.po=0;f.q=[];f.st='exec';G.s='exec';G.t=0;G.cuts=[];const n=Math.min(3,1+Math.floor((G.i+G.night)/2));for(let i=0;i<n;i++){const a=[-1.05,.5,2.6][i]+(Math.random()-.5)*.5;G.cuts.push({a,ok:0})}G.cn=0;G.tl=1.5+n*.85+(save.tut.x?0:2);G.tM=G.tl;pose(HP_.idle,10);stop=.12;slow(1,0);Snd.play('boom',1);Snd.mood('off');imp(1,1.4);buzz(50)}
 function tryCut(x0,y0,x1,y1){const k=G.cuts[G.cn];if(!k||G.t<.15)return;const L=Math.hypot(x1-x0,y1-y0);if(L<330)return;let d=Math.atan2(y1-y0,x1-x0)-k.a;d=Math.abs(Math.atan2(sin(d),cos(d)));if(d>.62)return;
@@ -176,6 +176,7 @@ function hud(){const f=G.f,y=150;txt(f.n,W/2,y,58,'#fff','center',800,F_,12);txt
   const by=H-190;for(let i=0;i<G.mx;i++){c.save();c.translate(96+i*76,by+30);c.rotate(-.5);const s=i<G.hp?30:22;smooth([[-s,0],[0,-s*.75],[s,0],[0,s*.75]],i<G.hp?'#ff4a55':'rgba(255,255,255,.16)');c.restore()}if(G.guard)txt('盾',96+G.mx*76,by+46,44,'#9fd0ff','center',700,FJ);
   txt(G.score.toLocaleString('fr-FR'),70,by-40,46,'#fff','left',800);if(G.combo>2)txt('×'+G.combo,70,by-96,58,'#ffe07a','left',900);
   const fx_=W-150,fy=by-10,full=G.fury>=1;c.lineWidth=16;c.strokeStyle='rgba(8,4,12,.7)';c.beginPath();c.arc(fx_,fy,82,0,TAU);c.stroke();c.strokeStyle=full?'#ffe07a':'#ff4a55';c.beginPath();c.arc(fx_,fy,82,-Math.PI/2,-Math.PI/2+TAU*Math.max(.001,G.fury));c.stroke();const s=full?1+sin(T*9)*.06:1;limb([fx_,fy],[fx_,fy],66*s,66*s,full?'#e3202f':'rgba(20,8,20,.75)');txt('怒',fx_,fy+26,72,full?'#fff':'rgba(255,255,255,.35)','center',700,FJ);
+  if(full&&!save.tut.f&&G.s==='fight')txt('Fureur prête : touche ici !',W-50,fy-130,46,'#ffe07a','right',800,F_,12);
   if(full&&G.s==='fight')btns.push({x:fx_-110,y:fy-110,w:220,h:220,f:furyGo});
   btns.push({x:W-150,y:70,w:150,h:130,f:pause});c.fillStyle='rgba(255,255,255,.75)';c.fillRect(W-98,112,12,44);c.fillRect(W-72,112,12,44)}
 function pause(){if(G.s==='fight'||G.s==='exec'){G.ps=G.s;G.s='pause';ptr=null;Snd.pause()}}

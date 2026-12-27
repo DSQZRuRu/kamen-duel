@@ -16,6 +16,10 @@ const Snd=(()=>{let ac=null,out=null,ready=false,on=true,music=null;const B={},R
  ()=>{const n=nz(.9);make('boom',1.4,x=>S(P*(40*x+3*(1-Math.exp(-x*22))))*Math.exp(-x*3.2)*1.4+n(700)*Math.exp(-x*30),.6)},
  ()=>{const n=nz(.3);make('crack',.5,x=>{let v=0;for(let i=0;i<7;i++){const t=x-i*i*.007;if(t>0)v+=Math.exp(-t*90)}return n(2600)*v*1.3},.8)},
  ()=>{make('cue',.16,x=>S(P*2100*x)*Math.exp(-x*32)*.35);make('red',.42,x=>(S(P*(210+300*x)*x)+.6*S(P*(317+300*x)*x))*Math.min(1,x*40)*Math.exp(-x*5)*.55)},
+ ()=>{make('chime',.9,x=>[784,1568,2352,3297].reduce((s,f,i)=>s+S(P*f*x)*Math.exp(-x*(5+i*4))/(i*1.4+1),0)*.34,.9)},
+ ()=>{const n=nz(.6);make('thud',.3,x=>drum(x,64,15)*1.2+n(1500)*Math.exp(-x*55)*.9)},
+ ()=>{const n=nz(.35),h=[2210,2930,3710,4480,5360,6120].map((f,i)=>[f,.02+i*.043,9+i*3]);make('shatter',1.3,x=>{let v=drum(x,70,9)*.9+n(5200)*Math.exp(-x*20)*1.5;for(const[f,a,k]of h)if(x>a)v+=S(P*f*(x-a))*Math.exp(-(x-a)*k)*.24;return v},.9)},
+ ()=>{const n=nz(.5);make('ignite',1,x=>n(500+3600*x)*Math.sin(Math.PI*Math.min(1,x*1.25))**2*.9+[196,294,392,588].reduce((s,f)=>s+S(P*f*x),0)*.14*Math.min(1,x*9)*Math.exp(-x*3.4),.8)},
  ()=>{make('ui',.12,x=>drum(x,190,34)*.7);make('early',.14,x=>S(P*150*x)*Math.exp(-x*26)*.5)},
  ()=>{make('fury',1.1,x=>[110,165,220,330].reduce((s,f)=>s+S(P*(f+f*x*.4)*x),0)*.2*Math.min(1,x*3)*Math.exp(-x*1.5),1);make('heal',.8,x=>(S(P*523*x)+S(P*784*x))*Math.exp(-x*5)*.3,1)},
  ()=>{const L=60/132*16,st=60/132/2,pl=[164.8,0,174.6,0,246.9,0,220,174.6,164.8,0,146.8,0,123.5,0,146.8,155.6],bufs=pl.map(f=>{if(!f)return null;const M=Math.round(SR/f),b=Float32Array.from({length:M},()=>rn());return{b,M,k:0}}),n=nz(.35);

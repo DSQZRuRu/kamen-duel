@@ -57,7 +57,7 @@ function heroBody(p,t,o,rim){const P=heroPts(p),{hip,sh,el,ha}=P,w=p.wind??1,F=x
   const hw=sin(t*10)*2.4;
   poly([[10,-17],[13,-7],[15.5,2+hw*.4],[9,-4],[6,3],[3,-4],[-2,6],[-5,-1],[-8,12],[-13,4],[-25*1,9+hw],[-19,-1],[-32,-3+hw],[-20,-9],[-29,-17+hw],[-15,-17],[-18,-28+hw],[-6,-22],[0,-31],[3,-22],[12,-25]],hair);
   if(!rim&&!IMP)poly([[-8,12],[-13,4],[-25,9+hw],[-19,-1],[-32,-3+hw],[-20,-8],[-12,-5],[-8,0]],hair2);
-  if(!rim&&HC.msk>=0){const o=MV;MV=MASKS[HC.msk];c.translate(3,0);c.scale(.19,.19);mask(.35,0);MV=o}
+  if(!rim&&HC.msk>=0){const o=MV;MV=MASKS[HC.msk];maskSide(.35,0);MV=o}
   c.restore();
   // echarpe
   ribbon(sh[0]-2,sh[1]-6,wa,135*w,8,t,0,red);
@@ -132,6 +132,8 @@ function mask(g=0,crack=0){const V=MV,k=IMP?(IMP===1?'#fff':'#000'):'#0b0710';
   if(V.veil&&!IMP){c.globalAlpha=.55;c.strokeStyle='#1a0616';c.lineWidth=1.6;c.beginPath();for(let i=-6;i<=6;i++){c.moveTo(i*8-20,-70);c.lineTo(i*8+18,2);c.moveTo(i*8+20,-70);c.lineTo(i*8-18,2)}c.save();c.beginPath();c.rect(-46,-62,92,60);c.clip();c.beginPath();for(let i=-7;i<=7;i++){c.moveTo(i*9-22,-64);c.lineTo(i*9+18,0);c.moveTo(i*9+22,-64);c.lineTo(i*9-18,0)}c.stroke();c.restore();c.globalAlpha=1}
   if(crack>0){c.strokeStyle=IMP?k:'#120008';c.lineWidth=3.2;c.beginPath();const n=cl(crack)*(CRACK.length-1);CRACK.forEach((q,i)=>{if(i<=n)i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}
 }
+/* masque de trois quarts, pour une tete tournee vers la droite : la moitie proche s'etire, l'autre s'ecrase */
+function maskSide(g,crack){limb([-2,-4],[-17,-6],1.5,1.2,IMP?'#000':'#7a1220');for(const[x,w,s]of[[0,200,.075],[-200,201,.262]]){c.save();c.translate(10.2,-.5);c.scale(s,.187);c.beginPath();c.rect(x,-200,w,420);c.clip();mask(g,crack);c.restore()}}
 function monBody(p,t,rim){const F=x=>rim||col(x),B=F(MV.body||'#0a0812'),B2=F('#161026');
   const hip=[p.x,-p.h],sh=[hip[0]+sin(p.tor)*112,hip[1]-cos(p.tor)*112];
   const leg=(f,q)=>{const[k,e]=ik(hip,[p.x+f[0],f[1]-5],76,76,-1);limb(hip,k,17,9,q);limb(k,e,10,5,q);for(const a of[-6,6,18])poly([[e[0]-3,e[1]-5],[e[0]+4,e[1]-5],[e[0]+a+8,e[1]+5],[e[0]+a-2,e[1]+5]],q)};

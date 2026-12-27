@@ -21,7 +21,7 @@ Un jeu de duel au sabre pour Android. Un doigt, trois nuits, vingt et un masques
 - **Attaque signature** : à mi-garde, chaque ennemi en lance une. Survis sans être touché pour la briser.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
 - **Masques** : bats un ennemi avec une note A ou S pour garder son masque. Porte-en un depuis l'accueil : chacun donne un pouvoir pour toute la partie.
-- **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer l'épreuve des lanternes (à trancher au doigt, en évitant les malédictions violettes).
+- **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer l'épreuve des lanternes (à trancher au doigt, en évitant les boules noires : cinq malédictions différentes, qui accélèrent le temps, cachent l'écran, rétrécissent les lanternes, bloquent le sabre ou volent ton butin).
 
 ## Modes
 Histoire en trois nuits, chacune avec ses propres ennemis, ses lieux et ses scènes animées : les neuf masques, l'atelier où ils ont été fabriqués, puis le village. Ensuite viennent les cauchemars, qui mélangent tout le monde, dojo pour s'entraîner, missions, épreuve des lanternes en entraînement (dans Missions), tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.

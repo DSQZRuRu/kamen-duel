@@ -1,6 +1,6 @@
 # Kamen Duel · 仮面の決闘
 
-Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
+Un jeu de duel au sabre pour Android. Un doigt, trois nuits, vingt et un masques.
 
 ![Captures du jeu](docs/captures.jpg)
 
@@ -15,6 +15,8 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - Ne **pas** taper quand le cercle est violet : c'est une feinte.
 - **Trancher dans le sens de la flèche** quand l'ennemi est ouvert : la faille double les dégâts.
 - **Taper** quand un projectile arrive sur le cercle : une parade parfaite le renvoie.
+- **Taper au dernier moment** quand le cercle est doré : la fenêtre est courte, mais le contre est puissant (à partir de la nuit 2).
+- **Glisser dans le sens de la flèche** orange pour esquiver (nuit 3).
 - **Marteler l'écran** pendant un choc des lames.
 - **Attaque signature** : à mi-garde, chaque ennemi en lance une. Survis sans être touché pour la briser.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
@@ -22,7 +24,7 @@ Un jeu de duel au sabre pour Android. Un doigt, neuf masques.
 - **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer l'épreuve des lanternes (à trancher au doigt, en évitant les malédictions violettes).
 
 ## Modes
-Histoire (des nuits de plus en plus dures, avec des scènes animées), dojo pour s'entraîner, missions, épreuve des lanternes en entraînement (dans Missions), tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
+Histoire en trois nuits, chacune avec ses propres ennemis, ses lieux et ses scènes animées : les neuf masques, l'atelier où ils ont été fabriqués, puis le village. Ensuite viennent les cauchemars, qui mélangent tout le monde, dojo pour s'entraîner, missions, épreuve des lanternes en entraînement (dans Missions), tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour. Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
 
 ## Mises à jour
 Chaque modification envoyée sur `main` compile, signe et publie une nouvelle version. Le jeu la détecte au lancement et propose de l'installer depuis l'accueil.

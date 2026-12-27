@@ -40,7 +40,7 @@ const CINE={a:{n:'Le village',s:[['feu',3.6,'Cette nuit-là, le village a brûl�
  d:{n:'L’atelier',s:[['eclats',3.6,'Neuf masques brisés. Ils ne reviendront pas.'],['atelier',3.6,'Mais un masque ne naît pas tout seul.'],['sept',4,'Ils sont sept à les avoir fabriqués.'],['oeil',3.2,'Cette nuit, je remonte jusqu’à eux.']]},
  f:{n:'La commande',s:[['aveu',3.6,'Le Sculpteur a parlé avant de tomber.'],['commande',3.8,'« Neuf masques. Un seul client. Toi. »'],['oeil',3.2,'Alors c’est moi qui ai tout commencé.'],['feu',4,'La réponse est là où tout a brûlé.']]},
  c:{n:'L’aube',s:[['pose',3.8,'Trois nuits pour me souvenir d’eux.'],['brise',3,'Cette fois, je ne le remettrai pas.'],['aube',5,'Le jour se lève. Il me reste à les porter.']]},
- g:{n:'La montagne',s:[['ramasse',3.8,'Au matin, j’ai ramassé tous les morceaux.'],['montee',3.8,'Là-haut, un temple garde ce que les hommes regrettent.'],['six',4,'Six gardiens. On n’y dépose rien sans leur accord.'],['oeil',3,'Je n’y vais pas pour gagner.']]},
+ g:{n:'La montagne',s:[['ramasse',3.8,'Au matin, j’ai ramassé tous les morceaux.'],['montee',3.8,'Là-haut, un temple garde les regrets des hommes.'],['six',4,'Six gardiens. On n’y dépose rien sans leur accord.'],['oeil',3,'Je n’y vais pas pour gagner.']]},
  h:{n:'Le verdict',s:[['verdict',4,'« Coupable. Et vivant. Porte les deux. »'],['depose',4,'Il ne m’a pas pardonné. Il m’a laissé passer.'],['dort',6.5,'FIN']]}};
 function cine(id,next){save.cin[id]=1;store();CN={id,i:0,t:0,next};ptr=null;Snd.mood('calm')}
 function cineNext(all){const q=CN;if(!all&&++q.i<CINE[q.id].s.length){q.t=0;Snd.play('boom',.35);return}CN=null;q.next()}

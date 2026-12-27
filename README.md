@@ -1,6 +1,6 @@
 # Kamen Duel · 仮面の決闘
 
-Un jeu de duel au sabre pour Android. Un doigt, trois nuits, vingt et un masques.
+Un jeu de duel au sabre pour Android. Un doigt, quatre nuits, vingt-sept masques.
 
 ![Captures du jeu](docs/captures.jpg)
 
@@ -17,14 +17,17 @@ Un jeu de duel au sabre pour Android. Un doigt, trois nuits, vingt et un masques
 - **Taper** quand un projectile arrive sur le cercle : une parade parfaite le renvoie.
 - **Taper au dernier moment** quand le cercle est doré : la fenêtre est courte, mais le contre est puissant (à partir de la nuit 2).
 - **Glisser dans le sens de la flèche** orange pour esquiver (dès la fin de la nuit 2).
-- **Marteler l'écran** pendant un choc des lames.
+- **Taper quand le cercle rose** a fini de grandir : il part du centre au lieu de se refermer.
+- **Marteler** (six fois, vite) quand le jeu le demande, et pendant un choc des lames.
+- **Taper du côté allumé** en turquoise, à gauche ou à droite de l'écran (nuit 4).
 - **Attaque signature** : à mi-garde, chaque ennemi en lance une. Survis sans être touché pour la briser.
+- **Deuxième forme** : à la moitié de son dernier masque, un boss se transforme et sort des coups jamais vus.
 - 怒 : la fureur, à déclencher quand le cercle est plein.
 - **Masques** : bats un ennemi avec une note A ou S pour garder son masque. Porte-en un depuis l'accueil : chacun donne un pouvoir pour toute la partie.
-- **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer l'épreuve des lanternes (à trancher au doigt, en évitant les boules noires : cinq malédictions différentes, qui accélèrent le temps, cachent l'écran, rétrécissent les lanternes, bloquent le sabre ou volent ton butin ; chacune coûte aussi une vie).
+- **Haltes** : tous les trois duels (quatre dans la tour), choisis entre te soigner, acheter un don ou passer une épreuve. Trois épreuves se relaient : la pluie de flèches (glisser vers chaque flèche), l'iaï (trancher au signal, sans tomber dans les pièges) et les lanternes (à trancher au doigt, en évitant les boules noires : cinq malédictions différentes, qui accélèrent le temps, cachent l'écran, rétrécissent les lanternes, bloquent le sabre ou volent ton butin ; chacune coûte aussi une vie).
 
 ## Modes
-Histoire en trois nuits, chacune avec ses propres ennemis, ses lieux et ses scènes animées : les neuf masques, l'atelier où ils ont été fabriqués, puis le village. Ensuite viennent les cauchemars, qui mélangent tout le monde, dojo pour s'entraîner, missions, épreuve des lanternes en entraînement (dans Missions), tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour (sept ennemis fixés pour la journée, une règle spéciale, une récompense). Les cendres gagnées servent aux armes, aux fureurs, à la forge et aux styles. Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
+Histoire en quatre nuits, chacune avec ses propres ennemis, ses lieux et ses scènes animées : les neuf masques, l'atelier où ils ont été fabriqués, le village, puis la montagne. Chaque nuit terminée se rejoue en **Difficile** : moins de vies, ennemis plus rapides, coups des nuits suivantes, et des masques dorés à gagner. Ensuite viennent les cauchemars, qui mélangent tout le monde, dojo pour s'entraîner, missions, épreuves en entraînement avec records (dans Missions), tour sans fin (une malédiction tous les 5 étages, puis tous les 3 après le 15e) et défi du jour (sept ennemis fixés pour la journée, une règle spéciale, une récompense). Les cendres gagnées servent aux armes, aux fureurs, aux styles et à la forge, dont les Arts changent la façon de jouer (renvoyer les flèches, riposter après une parfaite…). Une partie quittée se reprend au duel en cours, et une défaite peut être rejouée une fois contre des cendres. Certains dons fusionnent : la carte l'indique.
 
 ## Mises à jour
 Chaque modification envoyée sur `main` compile, signe et publie une nouvelle version. Le jeu la détecte au lancement et propose de l'installer depuis l'accueil.

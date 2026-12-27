@@ -61,3 +61,17 @@ function bladeFx(P){const l=aura();if(!l||IMP||G.s==='dead'||!G.f)return;const A
 function ribbonF(P){const n=P.length;if(n<2)return;for(const[z,f,a]of[[30,'255,120,70',.35],[13,'255,255,255',1]]){const A=[],B=[];for(let i=0;i<n;i++){const p=P[i],q=P[Math.min(n-1,i+1)],o=P[Math.max(0,i-1)],d=Math.atan2(q[1]-o[1],q[0]-o[0]),w=z*(i/(n-1))**1.3*(i===n-1?.4:1);A.push([p[0]-sin(d)*w,p[1]+cos(d)*w]);B.unshift([p[0]+sin(d)*w,p[1]-cos(d)*w])}c.globalAlpha=a;poly(A.concat(B),`rgb(${f})`)}c.globalAlpha=1;const e=P[n-1];glow(e[0],e[1],90,90,'255,190,120',.8)}
 /* derniere vie : le bord de l'ecran bat comme un coeur */
 function heartbeat(){if(G.hp!==1||G.mx===1||IMP||G.mode==='dojo')return;const b=(T*1.15)%1,k=Math.max(Math.exp(-b*9),.75*Math.exp(-Math.abs(b-.24)*13)),g=c.createRadialGradient(W/2,H/2,H*.33,W/2,H/2,H*.62);g.addColorStop(0,'rgba(200,0,30,0)');g.addColorStop(1,`rgba(200,0,30,${.16+.32*k})`);c.fillStyle=g;c.fillRect(-90,-90,W+180,H+180)}
+
+/* trainee de griffes : le coup se voit partir */
+let CLW=[];
+function claw(){if(IMP){CLW=[];return}CLW=CLW.filter(q=>realT-q[2]<.13&&realT>=q[2]);CLW.push([FH[0],FH[1],realT]);const n=CLW.length;if(n<3)return;const a=CLW[0],b=CLW[n-1],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<70)return;
+  const k=cl((d-70)/90),q=G.f.q[0],C=q&&rouge(q.k)?'255,60,60':hexRgb(MV.rim||'#ffffff');c.lineCap='round';
+  for(let j=-1;j<2;j++){const X=u=>CLW[u][0]+j*7*(u/n),Y=u=>CLW[u][1]+j*21*(u/n);for(let i=1;i<n;i++){const u=i/(n-1);c.beginPath();c.moveTo(X(i-1),Y(i-1));c.lineTo(X(i),Y(i));c.strokeStyle=`rgba(${C},${.55*u*k})`;c.lineWidth=19*u;c.stroke();c.strokeStyle=`rgba(255,255,255,${.85*u*k})`;c.lineWidth=7*u;c.stroke()}}}
+/* l'ennemi tombe du ciel et le sol encaisse */
+const LAND=.36;
+function dropY(){const f=G.f;return f&&f.st==='in'&&f.t<LAND&&G.s==='fight'?-620*(1-(f.t/LAND)**2):0}
+function landing(){const f=G.f;if(!f||f.st!=='in')return;if(f.t<LAND){f.p=clone(D_().rw);return}if(f.ld)return;f.ld=1;f.p=clone(D_().rw);f.tg=D_().idle;f.sp=6;const x=sx(135),big=BOSS.includes(G.i);Snd.play('thud',.9,big?.6:.8);kick(0,big?26:16);shake=Math.max(shake,big?26:11);buzz(big?45:20);ripple(x,1.3);shock(x,GY,big?420:270,MASKS[G.i].rim,.4,big?26:16);shards(x,GY-10,big?16:9,['#0a0610','#1d1420',MASKS[G.i].rim],.9,16)}
+/* chaque don a son signe et sa couleur */
+const DON={vie:['心','#ff6a7a'],lame:['刀','#e8eef8'],oeil:['眼','#8fd0ff'],fury:['怒','#ff7a3a'],contre:['返','#ffe07a'],souffle:['息','#9fe8d0'],brume:['霧','#b9b0e0'],garde:['盾','#7ab0ff'],soif:['渇','#ff5a6a'],phenix:['鳳','#ffb03a'],croc:['牙','#f4e6d8'],sursis:['残','#ff8a5a'],sang:['血','#ff3a4a'],bourreau:['首','#d8a0ff'],avide:['欲','#ffcf5a'],echo:['響','#8fe0ff'],foudre:['雷','#ffe85a'],vampire:['鬼','#ff4a6a'],instant:['瞬','#9fe8ff'],ouragan:['嵐','#8ff0d0'],furie:['狂','#ff6a2a'],ame:['魂','#a8c8ff']};
+function donCard(u,y,i){const[k,C]=DON[u[0]]||['力','#ffffff'],R=hexRgb(C);glow(880,y+118,150,130,R,.3+.1*sin(T*2.4+i*1.7));txt(k,880,y+160,124,C,'center',700,FJ,10)}
+function donTake(i){const u=G.ch[i],C=(DON[u[0]]||[0,'#ffffff'])[1],y=H*.27+i*265+118;shock(W/2,y,760,C,.45,30);flare(880,y,280,hexRgb(C),.4);shards(880,y,16,[C,'#ffffff'],1.1,20);soul(880,y,5,hexRgb(C),W*.24,GY-150)}

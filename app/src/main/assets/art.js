@@ -143,6 +143,7 @@ function mask(g=0,crack=0){const V=MV,k=IMP?(IMP===1?'#fff':'#000'):'#0b0710';
 }
 /* masque de trois quarts, pour une tete tournee vers la droite : la moitie proche s'etire, l'autre s'ecrase */
 function maskSide(g,crack){limb([-2,-4],[-17,-6],1.5,1.2,IMP?'#000':'#7a1220');for(const[x,w,s]of[[0,200,.075],[-200,201,.262]]){c.save();c.translate(10.2,-.5);c.scale(s,.187);c.beginPath();c.rect(x,-200,w,420);c.clip();mask(g,crack);c.restore()}}
+const FH=[0,0];/* bout de la main qui frappe, pour la trainee */
 function monBody(p,t,rim){const F=x=>rim||col(x),B=F(MV.body||'#0a0812'),B2=F(MV.body2||'#161026');
   const hip=[p.x,-p.h],sh=[hip[0]+sin(p.tor)*112,hip[1]-cos(p.tor)*112];
   const leg=(f,q)=>{const[k,e]=ik(hip,[p.x+f[0],f[1]-5],76,76,-1);limb(hip,k,17,9,q);limb(k,e,10,5,q);for(const a of[-6,6,18])poly([[e[0]-3,e[1]-5],[e[0]+4,e[1]-5],[e[0]+a+8,e[1]+5],[e[0]+a-2,e[1]+5]],q)};
@@ -178,7 +179,7 @@ function monBody(p,t,rim){const F=x=>rim||col(x),B=F(MV.body||'#0a0812'),B2=F(MV
   if(acc==='fou')for(const s of[-1,1]){const w=sin(t*8+s)*8;smooth([[s*4,-62],[s*34,-112],[s*84,-120+w],[s*112,-72+w],[s*86,-86+w],[s*58,-66],[s*46,-34]],pale(s>0?'#7a2bb0':'#c23a4a'));limb([s*112,-66+w],[s*112,-66+w],10,10,pale('#ffd25a'))}
   if(acc==='robe'){limb([-16,-92],[16,-92],24,24,B);for(const s of[-1,1])limb([s*8,-86],[s*62,-128],3.4,2,pale('#ffd0e2'))}
   c.restore();
-  const hf=arm(p.hF,B,p.op);{const e=hf[0],a=hf[1]+.15,u=[cos(a),sin(a)],v=[-u[1],u[0]],q=(d,o)=>[e[0]+u[0]*d+v[0]*o,e[1]+u[1]*d+v[1]*o];
+  const hf=arm(p.hF,B,p.op);if(!rim){FH[0]=-hf[0][0]-cos(hf[1])*26;FH[1]=hf[0][1]+sin(hf[1])*26}{const e=hf[0],a=hf[1]+.15,u=[cos(a),sin(a)],v=[-u[1],u[0]],q=(d,o)=>[e[0]+u[0]*d+v[0]*o,e[1]+u[1]*d+v[1]*o];
     if(acc==='hache'){limb(q(-60,0),q(122,0),5.5,5,pale('#7a5230'));poly([q(78,-6),q(66,-58),q(96,-68),q(128,-60),q(112,-6)],pale('#d5d9e2'));poly([q(66,-58),q(96,-68),q(128,-60),q(97,-54)],pale('#fff'))}
     if(acc==='pelerin'){limb(q(-120,0),q(150,0),4.5,4.5,pale('#7a5a3a'));c.strokeStyle=pale('#e8c45a');c.lineWidth=5;c.beginPath();const o=q(172,0);c.arc(o[0],o[1],22,0,TAU);c.stroke();for(const d of[-1,1]){const w=q(172+sin(t*6)*3,d*22);c.lineWidth=3;c.beginPath();c.arc(w[0],w[1],10,0,TAU);c.stroke()}}
     if(acc==='arc'){c.strokeStyle=pale('#8a5a30');c.lineWidth=8;c.lineCap='round';const A=q(6,-118),B=q(6,118),M=q(74,0);c.beginPath();c.moveTo(A[0],A[1]);c.quadraticCurveTo(M[0],M[1],B[0],B[1]);c.stroke();c.strokeStyle=pale('#e8f4ea');c.lineWidth=2;c.beginPath();c.moveTo(A[0],A[1]);const S=q(-18,0);c.lineTo(S[0],S[1]);c.lineTo(B[0],B[1]);c.stroke();limb(q(-18,0),q(78,0),2.6,2.6,pale('#d9b98a'));poly([q(74,-9),q(100,0),q(74,9)],pale('#fff'))}

@@ -69,7 +69,9 @@ function heroBody(p,t,o,rim){const P=heroPts(p),{hip,sh,el,ha}=P,w=p.wind??1,F=x
 }
 const SKINS=[['Origine',0,{}],['Corbeau',150,{red:'#2c2a3a',red2:'#17151f',coat:'#15141d',coat2:'#0c0b12',rim:'#b9a4ff'}],['Jade',250,{red:'#19a875',red2:'#0d6a4a',coat:'#12322c',coat2:'#0a1f1c',rim:'#7dffcf',blade:'#d8fff0'}],
  ['Sakura',350,{red:'#ff8fb8',red2:'#c4527f',coat:'#f1e3ea',coat2:'#bda3b2',hair:'#3a2230',hair2:'#22121b',rim:'#ffd0e2'}],['Empereur',500,{red:'#f0b530',red2:'#a8741a',coat:'#3a1020',coat2:'#23080f',hair:'#1a1420',hair2:'#0e0a12',blade:'#fff0b8'}],
- ['Spectre',700,{red:'#8fe0ff',red2:'#4b93c8',coat:'#dfeaf6',coat2:'#9fb4cc',hair:'#ffffff',hair2:'#b8d8f0',skin:'#d5e4ee',rim:'#8fe0ff',blade:'#9ff0ff'}],['Oni',1000,{red:'#ffcf5a',red2:'#c08a20',coat:'#7a0f1c',coat2:'#4a0812',hair:'#120a10',hair2:'#060306',skin:'#d8483f',blade:'#ff5a4a'}]];
+ ['Spectre',700,{red:'#8fe0ff',red2:'#4b93c8',coat:'#dfeaf6',coat2:'#9fb4cc',hair:'#ffffff',hair2:'#b8d8f0',skin:'#d5e4ee',rim:'#8fe0ff',blade:'#9ff0ff'}],['Oni',1000,{red:'#ffcf5a',red2:'#c08a20',coat:'#7a0f1c',coat2:'#4a0812',hair:'#120a10',hair2:'#060306',skin:'#d8483f',blade:'#ff5a4a'}],
+ /* tenues du Voyage : elles se gagnent, elles ne s'achetent pas */
+ ['Voyageur',0,{red:'#3f8fd8',red2:'#24588c',coat:'#5a4230',coat2:'#38281c',rim:'#ffc98a',blade:'#e8f4ff'}],['Artisan',0,{red:'#ff7a2a',red2:'#b04a10',coat:'#2a2622',coat2:'#171412',hair:'#5a2a18',hair2:'#38180c',rim:'#ffae6a',blade:'#ffb46a'}],['Veilleur de nuit',0,{red:'#8a5aff',red2:'#5530b0',coat:'#101830',coat2:'#090e1e',rim:'#c6a8ff',blade:'#d0b4ff'}],['Neige',0,{red:'#e3202f',red2:'#9a1420',coat:'#f4f6fa',coat2:'#c2cbd8',hair:'#e8edf4',hair2:'#b4bfce',rim:'#ffffff',blade:'#ffffff'}]];
 function hero(p,t,dir=1){c.save();c.scale(dir,1);if(!IMP){c.save();c.translate(2.6*dir,-2);heroBody(p,t,0,HC.rim);c.restore()}heroBody(p,t,0,null);c.restore()}
 
 /* ---------- MONSTRE ---------- */

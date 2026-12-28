@@ -4,7 +4,7 @@ const vm=require('vm'),fs=require('fs'),path=require('path');const{createCanvas}
 const A=path.join(__dirname,'../app/src/main/assets');const out=process.argv[2];
 function boot(err,seedTut){const cv=createCanvas(810,2*(+process.env.HH||878));cv.addEventListener=()=>{};let now=0;const store={};if(seedTut)store.kamen=JSON.stringify({tut:{p:1,r:1,s:1,x:1,h:1,v:1,f:1,w:9,t:9,g:1,d:1,i:1,m:1,c:1}});
  const X={console,Math:Object.create(Math),JSON,Object,Float32Array,setTimeout,innerWidth:405,innerHeight:+process.env.HH||878,devicePixelRatio:2,localStorage:store,performance:{now:()=>now},requestAnimationFrame:()=>{},addEventListener:()=>{},document:{getElementById:()=>cv,createElement:()=>createCanvas(1,1),addEventListener:()=>{},hidden:false}};X.window=X;vm.createContext(X);
- for(const f of['art.js','sound.js','places.js','story.js','trials.js','juice.js','game.js'])vm.runInContext(fs.readFileSync(path.join(A,f),'utf8'),X,{filename:f});
+ for(const f of['art.js','sound.js','places.js','story.js','trials.js','juice.js','voyage.js','game.js'])vm.runInContext(fs.readFileSync(path.join(A,f),'utf8'),X,{filename:f});
  const run=s=>vm.runInContext(s,X);return{cv,run,tick(d){now+=d*1000;run(`last=${now};step(${d})`)},X}}
 module.exports={boot};
 if(require.main===module){fs.mkdirSync(out,{recursive:true});const g=boot(0,false);let n=0;const seen={};

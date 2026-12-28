@@ -15,11 +15,11 @@ function ambient(pi){if(IMP)return;const L=PAL[pi][3],x=560,y=GY-470,p2=G.f&&G.f
 function shadows(){if(IMP)return;const S=(x,w)=>{c.fillStyle='rgba(6,0,14,.34)';c.beginPath();c.ellipse(x-w*.1,GY+26,w,27,0,0,TAU);c.fill();c.fillStyle='rgba(6,0,14,.3)';c.beginPath();c.ellipse(x-w*.35,GY+64,w*1.25,40,-.04,0,TAU);c.fill()};
   S(sx(H1.p.x),150);if(G.f&&G.s!=='cutend'&&!EPR(G.s)&&!EPR(G.ps))S(sx(G.f.dbl?-G.f.p.x:-G.f.p.x)+10,G.f.dbl?150:235)}
 /* l'eau au premier plan : reflet de la scene, vagues et ronds a chaque coup */
-function water(pi){const P=PAL[pi],y0=WY(),h=H-y0+20,w=W+120,rw=360,rh=300,L=P[3],F=GY+34,vis=h,hc=vis/.66,live=!save.q&&!CN;
+function water(pi){const P=PAL[pi],y0=WY(),h=H-y0+20,w=W+120,rw=360,rh=300,L=P[3],F=GY+34,vis=h,hc=vis/.66,live=!save.q&&!save.eco&&!CN;
   if(!RCV){RCV=newCv(rw,rh);RCV.x=RCV.getContext('2d',{alpha:false})}
   /* on retourne l'image a partir des pieds : les personnages se refletent en entier */
   const src=live?cvs:bg(pi).k,k=live?SC:.6,q0=Math.max(0,(F-hc)*k),sh=Math.min(src.height,F*k)-q0,X=RCV.x;/* une image sur deux suffit, sauf si le decor change */if(RCV.p!==pi||RCV.l!==live||(RCV.n=(RCV.n||0)+1)%2){RCV.p=pi;RCV.l=live;X.setTransform(1,0,0,-1,0,rh);X.drawImage(src,Math.max(0,live?OX:0),q0,Math.min(src.width,W*k),sh,0,0,rw,rh)}
-  c.fillStyle=P[6];c.fillRect(-60,y0-2,w,h);const N=save.q?18:28;for(let i=0;i<N;i++){const u=i/N,v=(i+1)/N,a=u*(.55+.45*u),b=v*(.55+.45*v),A=(1.5+13*u)*(1+wob*1.5),X=sin(T*2.2-u*21)*A+sin(T*1.3+u*9)*A*.6;c.drawImage(RCV,0,rh*a,rw,Math.max(.6,rh*(b-a)),-34+X,y0+vis*a,W+68,vis*(b-a)+1.2)}
+  c.fillStyle=P[6];c.fillRect(-60,y0-2,w,h);const N=save.q||save.eco?18:28;for(let i=0;i<N;i++){const u=i/N,v=(i+1)/N,a=u*(.55+.45*u),b=v*(.55+.45*v),A=(1.5+13*u)*(1+wob*1.5),X=sin(T*2.2-u*21)*A+sin(T*1.3+u*9)*A*.6;c.drawImage(RCV,0,rh*a,rw,Math.max(.6,rh*(b-a)),-34+X,y0+vis*a,W+68,vis*(b-a)+1.2)}
   const g=c.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'rgba(10,4,20,.22)');g.addColorStop(.4,'rgba(7,2,15,.42)');g.addColorStop(1,'rgba(4,1,9,.9)');c.fillStyle=g;c.fillRect(-60,y0-2,w,h);
   c.globalCompositeOperation='lighter';c.fillStyle=`rgb(${L})`;for(let i=0;i<17;i++){const u=rnd(i+3),yy=y0+14+u*u*h*.6,tw=sin(T*(1.3+rnd(i)*1.8)+i*2.4);if(tw<0)continue;const ww=(40+150*rnd(i+8))*(.5+u)*tw;c.globalAlpha=.2*tw*(1-u*.55);c.beginPath();c.ellipse(560+(rnd(i+20)-.5)*(280+u*320)+sin(T+i)*12,yy,ww,1.8+u*2.6,0,0,TAU);c.fill()}
   for(const r of rip){const q=r.t/1.5,e=eo(q);c.strokeStyle=`rgb(${L})`;for(const j of[0,.3]){const z=e-j;if(z<=0)continue;c.globalAlpha=.55*(1-q)*(1-j);c.lineWidth=(7-5*q)*r.k**.5;c.beginPath();c.ellipse(r.x,y0+66,40+z*430*r.k,9+z*84*r.k,0,0,TAU);c.stroke()}}

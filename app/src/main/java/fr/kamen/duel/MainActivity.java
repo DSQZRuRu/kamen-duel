@@ -123,6 +123,15 @@ public class MainActivity extends Activity {
             if (v != null) v.vibrate(VibrationEffect.createOneShot(Math.max(1, Math.min(ms, 300)), VibrationEffect.DEFAULT_AMPLITUDE));
         }
 
+        /** L'ecran reste allume tant qu'on joue ; sans toucher pendant deux minutes, il peut s'eteindre. */
+        @JavascriptInterface
+        public void awake(boolean on) {
+            runOnUiThread(() -> {
+                if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+
         @JavascriptInterface
         public void checkUpdate() {
             updater.check();
